@@ -41,6 +41,7 @@ schema_view = get_schema_view(
 api_urlpatterns = [
     path("admin/", include("apps.users.api.urls")),
     path("jobs/", include("apps.jobs.api.urls")),
+    path("", include("apps.habits.api.urls")),
 ]
 
 

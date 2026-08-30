@@ -57,6 +57,7 @@ DJANGO_APPS = [
 LOCAL_APPS = [
     "apps.users",
     "apps.jobs",
+    "apps.habits",
 ]
 THIRD_PARTY_APPS = [
     "rest_framework",

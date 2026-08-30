@@ -7,5 +7,6 @@ export default [
   layout("routes/protected-layout.tsx", [
     route("auth", "routes/authenticated.tsx"),
   ]),
+  route("habits/:habitId", "routes/habit-detail.tsx"),
   route("health", "routes/health.tsx"),
 ] satisfies RouteConfig;

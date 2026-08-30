@@ -13,3 +13,8 @@ export const signupSchema = loginSchema
     message: "Passwords do not match.",
     path: ["confirm_password"],
   });
+
+export const habitSchema = z.object({
+  name: z.string().min(1, "Habit name is required."),
+  description: z.string().optional(),
+});

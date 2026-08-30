@@ -40,3 +40,32 @@ export interface HealthResult {
   ok: boolean;
   detail: string;
 }
+
+// ---------- Habits ----------
+
+export interface HabitUser {
+  id: number;
+  name: string;
+  email: string;
+}
+
+export interface Habit {
+  id: number;
+  name: string;
+  description: string;
+  users: HabitUser[];
+  created_at: string;
+  updated_at: string;
+}
+
+export interface HabitRecord {
+  id: number;
+  date: string;
+  user: HabitUser;
+  created_at: string;
+}
+
+export interface CalendarData {
+  habit: Habit;
+  records: HabitRecord[];
+}

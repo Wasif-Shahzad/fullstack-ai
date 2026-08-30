@@ -7,7 +7,7 @@
  */
 import Cookies from "js-cookie";
 import { apiFetch } from "./api";
-import type { AuthData, AuthTokens } from "./types";
+import type { AuthData, AuthTokens, UserInfo } from "./types";
 
 // ─── Token storage (In-memory) ───────────────────────────────────
 
@@ -15,6 +15,28 @@ let memoryAccessToken: string | null = null;
 
 export function getAccessToken(): string | null {
   return memoryAccessToken;
+}
+
+// ─── Current user storage ────────────────────────────────────────
+
+const CURRENT_USER_KEY = "currentUser";
+
+export function storeUser(user: UserInfo): void {
+  localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(user));
+}
+
+export function getCurrentUser(): UserInfo | null {
+  const raw = localStorage.getItem(CURRENT_USER_KEY);
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw) as UserInfo;
+  } catch {
+    return null;
+  }
+}
+
+export function clearCurrentUser(): void {
+  localStorage.removeItem(CURRENT_USER_KEY);
 }
 
 export function getRefreshToken(): string | null {
@@ -37,6 +59,7 @@ export function storeTokens(tokens: AuthTokens): void {
 export function clearTokens(): void {
   memoryAccessToken = null;
   Cookies.remove("memoryRefreshToken");
+  clearCurrentUser();
 }
 
 // ─── Auth operations ─────────────────────────────────────────────
@@ -50,6 +73,7 @@ export async function login(email: string, password: string): Promise<AuthTokens
     method: "POST",
     body: { email, password },
   });
+  storeUser(data.user);
   return data.token;
 }
 
@@ -66,6 +90,7 @@ export async function signup(
     method: "POST",
     body: { email, password, confirm_password: confirmPassword },
   });
+  storeUser(data.user);
   return data.token;
 }
 
