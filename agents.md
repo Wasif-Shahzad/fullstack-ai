@@ -15,10 +15,45 @@ Run a specific backend test file:
 `cd backend && python -m pytest -vv apps/PATH_TO_TEST_FILE`
 
 ## Coding instructions
-- Use `snake_case` for variables and functions.
+- Use `snake_case` for variables and functions in Python.
+- Make sure the doc strings aren't bloated, they must not be more than one line.
+- Use `pascalCase` for variables and functions in Javascript.
+- Use `hyphen-separated-names` for classes and attributes in HTML/CSS.
 - Keep code focused, readable, and consistent with the surrounding app.
 - Put business logic and database access in service classes or service functions, not in API views or Celery tasks.
 - If a user supplies a durable repository-specific rule, update this `agents.md`.
+- You are supposed to make implementation of the code only, you cannot make logic decisions. Whenever you will have to do you will ask for which one to do to the user.
+- You need to ignore /mobile/. We will only work on backend and frontend. 
+- Do not use related_name in relationships in models. We will use the default reverse relationship name which uses the `_set` suffix.
+- Pull requests will be generated for the origin and not upstream. I.e. you will create a pull request against the origin branch, not the upstream branch.
+- Create a new branch before starting working and the PR will be then merging with Wasif-Shahzad/fullstack-ai/main which is the origin branch and not the upstream.
+
+## Project Details
+- We are working on a habit tracker app.
+- For the backend you have to follow strict api rules and models detailed below:
+- # Models:
+  - User: default User model is fine as of now
+  - Habit: This has a textfield telling the habit name. It also has a many-to-many relation with the User as the Habit can be for one user or a shared Habit. Habit has a reverse function get_record(year_int, month_int) which returns a list of HabitRecords for the given year and month. 
+  - HabitRecord: This tells the record of Habit. This has a date field on which this habit was performed. This has a ForeignKey relation with Habit (one HabitRecord belongs to one Habit) and a ForeignKey relation with User (tracks which user performed it). The date-user pair for a habit must be unique.
+- # API Endpoints
+  - GET /habits: Returns a list of all habits for the current authenticated user. User MUST BE authenticated to access this endpoint (permission_clauses in drf).
+  - POST /habits: Creates a new habit for the current authenticated user. User MUST BE authenticated to access this endpoint (permission_clauses in drf).
+  - DELETE /habits/<habit_id>/: Deletes a habit for the current authenticated user. User MUST BE authenticated to access this endpoint (permission_clauses in drf).
+  - PUT /habits/<habit_id>/: Updates a habit for the current authenticated user. User MUST BE authenticated to access this endpoint (permission_clauses in drf).
+  - GET /calendar/<habit>/<year_int>/<month_int>: Returns a list of HabitRecords for the given habit and month. User MUST BE authenticated to access this endpoint (permission_clauses in drf). This will be used to display the calendar view for the given habit and month.
+  - POST /calendar/<habit>/<year_int>/<month_int>/<day_int>: Creates a new HabitRecord for the given habit and date. User MUST BE authenticated to access this endpoint (permission_clauses in drf).
+- # Frontend instructions
+  - Next, there are frontend instructions. You are free to be creative with the design and css. You have to use tailwindcss and make it responsive. You can take inspiration from 38-0.app or nextxi.app in terms of color pallete.
+  - You have to fix the color pallete first in css variables and use that for all the colors in the design.
+  - Home page shows a basic heading track your habitrs or something along the lines of that, nothing else as the user needs to Login/Signup first to access the features.
+  - If logged in then home page shows a list of all the habits for the user. Clicking on a habit takes the user to the habit detail page where the default month is the given month.
+  - The habit detail page shows the habit name, description, and a calendar view of the habit records for the given month. User has a dropdown to switch months.
+  - In the habit detail page, user can click a box in the calendar (literal calendar type grid) to mark a habit record for the given day.
+  - In the home page (if logged in), user will have the option to edit/create/delete habits.
+  - For shared habits (habits with more than one user), the calendar records reflect per-user completion: each calendar box shows progress as a fraction of how many of the habit's users have marked that day done. If all of the habit's users have marked the day done, the box is shown as fully completed (e.g. green/success); partially completed days are shown in an in-progress/partial state.
+  - Note: shared habitual membership is not yet exposed via the API/UI. There is no endpoint to add/remove users on a Habit, so habits are effectively creator-owned only for now. The per-user coloring logic is implemented and becomes meaningful once members can be added (e.g. via admin or a future sharing feature).
+  - The login/signup form will take the inputs as required by the default django user model. 
+  - Note: the frontend is a Vite + React Router React app (not Next.js). Apply all the above instructions to that React codebase.
 
 ## Backend feature implementation rules
 
